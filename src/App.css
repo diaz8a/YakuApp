@@ -1887,29 +1887,547 @@
   }
 }
 
-@media (max-width: 768px) {
-  .nav-links, .btn-alert {
-    display: none;
-  }
+/* =========================================
+   10. WELCOME GIRLS & REALISTIC WATER WAVES
+   ========================================= */
 
-  .mobile-toggle {
-    display: block;
-  }
+/* Welcome Banner Container */
+.welcome-hero-banner {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  margin-bottom: 28px;
+  z-index: 20;
+}
 
-  .gallery-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+.welcome-girls-glass-card {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: linear-gradient(135deg, rgba(7, 27, 44, 0.88) 0%, rgba(13, 40, 64, 0.82) 100%);
+  border: 1.5px solid rgba(6, 182, 212, 0.35);
+  border-radius: var(--radius-lg);
+  padding: 24px 30px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 25px rgba(6, 182, 212, 0.2);
+  backdrop-filter: blur(14px);
+  position: relative;
+  overflow: hidden;
+}
 
-  .footer-main-grid {
-    grid-template-columns: 1fr;
-  }
+.welcome-girls-glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #38bdf8, #34d399, transparent);
+}
 
-  .map-box-wrapper {
-    min-height: 400px;
-  }
+/* Girls Showcase Box (Left) */
+.girls-showcase-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
 
-  .map-canvas {
-    min-height: 400px;
+.girls-image-glow-ring {
+  position: relative;
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, #06b6d4, #10b981, #38bdf8);
+  box-shadow: 0 0 25px rgba(6, 182, 212, 0.5);
+  animation: waveFloat 4s ease-in-out infinite;
+}
+
+.girls-anime-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #071521;
+  display: block;
+  background: #040c14;
+}
+
+.waving-float-badge {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  width: 40px;
+  height: 40px;
+  background: #0d2235;
+  border: 2px solid #06b6d4;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.waving-hand-emoji {
+  font-size: 20px;
+  display: inline-block;
+  animation: handWave 1.8s infinite ease-in-out;
+  transform-origin: 70% 70%;
+}
+
+.droplet-float-badge {
+  position: absolute;
+  bottom: 0px;
+  left: -4px;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #06b6d4, #0284c7);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(6, 182, 212, 0.5);
+}
+
+.girls-identity-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  background: rgba(4, 12, 20, 0.85);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.name-badge-cameron {
+  font-size: 13px;
+  font-weight: 800;
+  color: #38bdf8;
+}
+
+.name-badge-separator {
+  color: var(--teal-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.name-badge-pria {
+  font-size: 13px;
+  font-weight: 800;
+  color: #34d399;
+}
+
+.girls-subtitle-tag {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* Dialogue Content (Right) */
+.welcome-dialogue-content {
+  flex-grow: 1;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.dialogue-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.welcome-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  background: rgba(6, 182, 212, 0.18);
+  border: 1px solid rgba(6, 182, 212, 0.4);
+  border-radius: var(--radius-full);
+  color: var(--teal-primary);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sparkle-spin {
+  animation: sparkleSpin 3s linear infinite;
+}
+
+.dialogue-step-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.step-dot.active {
+  background: var(--teal-primary);
+  transform: scale(1.25);
+  box-shadow: 0 0 8px var(--teal-primary);
+}
+
+.dialogue-heading {
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 8px;
+  letter-spacing: -0.3px;
+}
+
+.dialogue-body-text {
+  font-size: 14px;
+  color: #e2e8f0;
+  line-height: 1.55;
+  margin-bottom: 16px;
+  min-height: 48px;
+}
+
+.dialogue-actions-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-next-dialogue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+}
+
+.btn-next-dialogue:hover {
+  background: rgba(6, 182, 212, 0.2);
+  border-color: var(--teal-primary);
+  color: #38bdf8;
+}
+
+.btn-greet-girls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.2), rgba(225, 29, 72, 0.3));
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  color: #fca5a5;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: var(--radius-sm);
+  transition: all 0.25s ease;
+}
+
+.btn-greet-girls:hover, .btn-greet-girls.is-greeted {
+  background: linear-gradient(135deg, #e11d48, #f43f5e);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(225, 29, 72, 0.4);
+  transform: translateY(-2px);
+}
+
+.heart-beating {
+  animation: heartBeat 1.2s infinite ease-in-out;
+  fill: currentColor;
+}
+
+/* Sparkle Floating Droplets around welcome box */
+.welcome-droplet {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.95), rgba(56, 189, 248, 0.5) 50%, rgba(6, 182, 212, 0.1) 80%);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+  animation: dropletFloat 5s ease-in-out infinite;
+}
+
+.drop-pos-1 { width: 14px; height: 14px; top: -10px; left: 15%; animation-delay: 0s; }
+.drop-pos-2 { width: 10px; height: 10px; bottom: -8px; left: 25%; animation-delay: 1.5s; }
+.drop-pos-3 { width: 16px; height: 16px; top: 12px; right: 8%; animation-delay: 2.5s; }
+.drop-pos-4 { width: 12px; height: 12px; bottom: 10px; right: 2%; animation-delay: 3.5s; }
+
+/* =========================================
+   11. REALISTIC PAGE BORDER WAVES & DROPLETS
+   ========================================= */
+
+.water-wave-borders-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  overflow: hidden;
+}
+
+/* Subtle Lateral Wave Strips on Screen Edges */
+.edge-wave-strip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 22px;
+  overflow: hidden;
+  opacity: 0.85;
+}
+
+.edge-left {
+  left: 0;
+  border-right: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+.edge-right {
+  right: 0;
+  border-left: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+.edge-ripple {
+  position: absolute;
+  top: -50%;
+  bottom: -50%;
+  width: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 182, 212, 0.08) 0%,
+    rgba(14, 165, 233, 0.18) 25%,
+    rgba(16, 185, 129, 0.12) 50%,
+    rgba(6, 182, 212, 0.2) 75%,
+    rgba(6, 182, 212, 0.08) 100%
+  );
+  filter: blur(2px);
+  animation: edgeRippleWave 12s linear infinite;
+}
+
+.ripple-2 {
+  animation-duration: 18s;
+  animation-direction: reverse;
+  opacity: 0.6;
+}
+
+/* Realistic 3D Water Droplets drifting up the borders */
+.floating-droplets-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.realistic-droplet {
+  position: absolute;
+  bottom: -40px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(56, 189, 248, 0.65) 30%,
+    rgba(6, 182, 212, 0.3) 65%,
+    rgba(2, 132, 199, 0.15) 100%
+  );
+  box-shadow: 
+    inset -2px -2px 4px rgba(0, 0, 0, 0.25),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.8),
+    0 4px 10px rgba(6, 182, 212, 0.35);
+  animation: dropletRise linear infinite, dropletWobble 2.5s ease-in-out infinite;
+}
+
+.droplet-specular {
+  position: absolute;
+  top: 18%;
+  left: 22%;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  filter: blur(0.5px);
+}
+
+/* =========================================
+   12. HERO BOTTOM REALISTIC OCEAN / RIVER WAVES
+   ========================================= */
+
+.hero-realistic-waves-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 110px;
+  overflow: hidden;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.realistic-waves {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin-bottom: -7px;
+  min-height: 90px;
+  max-height: 120px;
+}
+
+/* Parallax Wave Animation */
+.parallax-waves > use {
+  animation: moveWave 25s cubic-bezier(.55,.5,.45,.5) infinite;
+}
+
+.wave-layer-1 {
+  animation-delay: -2s;
+  animation-duration: 7s !important;
+}
+
+.wave-layer-2 {
+  animation-delay: -3s;
+  animation-duration: 10s !important;
+}
+
+.wave-layer-3 {
+  animation-delay: -4s;
+  animation-duration: 13s !important;
+}
+
+.wave-layer-4 {
+  animation-delay: -5s;
+  animation-duration: 20s !important;
+}
+
+/* Wave Splash Droplets bouncing on the crest */
+.wave-splash-droplets {
+  position: absolute;
+  bottom: 45px;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  pointer-events: none;
+}
+
+.splash-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff, #38bdf8);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+  animation: splashBounce 2.5s ease-in-out infinite;
+}
+
+.s1 { width: 7px; height: 7px; left: 12%; animation-delay: 0.2s; }
+.s2 { width: 9px; height: 9px; left: 24%; animation-delay: 0.7s; }
+.s3 { width: 6px; height: 6px; left: 38%; animation-delay: 1.2s; }
+.s4 { width: 10px; height: 10px; left: 52%; animation-delay: 0.4s; }
+.s5 { width: 8px; height: 8px; left: 66%; animation-delay: 1.6s; }
+.s6 { width: 6px; height: 6px; left: 78%; animation-delay: 0.9s; }
+.s7 { width: 9px; height: 9px; left: 88%; animation-delay: 1.4s; }
+.s8 { width: 7px; height: 7px; left: 95%; animation-delay: 0.5s; }
+
+/* =========================================
+   13. WATER KEYFRAME ANIMATIONS
+   ========================================= */
+
+@keyframes handWave {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(18deg); }
+  40% { transform: rotate(-12deg); }
+  60% { transform: rotate(18deg); }
+  80% { transform: rotate(-8deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes sparkleSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.15); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes heartBeat {
+  0% { transform: scale(1); }
+  14% { transform: scale(1.25); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.25); }
+  70% { transform: scale(1); }
+}
+
+@keyframes edgeRippleWave {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(50%); }
+}
+
+@keyframes dropletRise {
+  0% {
+    transform: translateY(0) scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.05);
+    opacity: 0;
   }
 }
+
+@keyframes dropletWobble {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1);
+  }
+  50% {
+    transform: scaleX(1.15) scaleY(0.9);
+  }
+}
+
+@keyframes moveWave {
+  0% {
+    transform: translate3d(-90px, 0, 0);
+  }
+  100% {
+    transform: translate3d(85px, 0, 0);
+  }
+}
+
+@keyframes splashBounce {
+  0%, 100% {
+    transform: translateY(0) scale(0.9);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-18px) scale(1.2);
+    opacity: 0.95;
+  }
+}
+
+@media (max-width: 768px) {
+  .welcome-girls-glass-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .welcome-dialogue-content {
+    text-align: center;
+    align-items: center;
+  }
+
+  .dialogue-actions-bar {
+    justify-content: center;
+  }
+
+  .edge-wave-strip {
+    width: 12px;
+  }
+}
+

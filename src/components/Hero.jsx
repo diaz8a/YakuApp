@@ -1,10 +1,15 @@
 import { MapPin, ShieldAlert, ArrowDown, AlertTriangle, Users, Droplets } from 'lucide-react';
+import WelcomeGirls from './WelcomeGirls';
 
 export default function Hero() {
   return (
     <section className="hero-section">
       <div className="hero-overlay"></div>
+      
       <div className="hero-content">
+        {/* Welcome Showcase with Animated Girls Cameron and Pria */}
+        <WelcomeGirls />
+
         <div className="hero-badge">
           <AlertTriangle size={16} className="badge-icon-alert" />
           <span>Alerta Ambiental • Cuenca del Río Nanay, Loreto</span>
@@ -77,6 +82,39 @@ export default function Hero() {
           <span>Conoce el problema a fondo</span>
           <ArrowDown size={18} className="scroll-arrow" />
         </a>
+      </div>
+
+      {/* Realistic Multi-layered Ocean / River Waves at the bottom */}
+      <div className="hero-realistic-waves-container">
+        {/* Splash Droplets on wave crests */}
+        <div className="wave-splash-droplets">
+          <span className="splash-dot s1"></span>
+          <span className="splash-dot s2"></span>
+          <span className="splash-dot s3"></span>
+          <span className="splash-dot s4"></span>
+          <span className="splash-dot s5"></span>
+          <span className="splash-dot s6"></span>
+          <span className="splash-dot s7"></span>
+          <span className="splash-dot s8"></span>
+        </div>
+
+        <svg 
+          className="realistic-waves" 
+          xmlns="http://www.w3.org/2000/svg" 
+          viewBox="0 24 150 28" 
+          preserveAspectRatio="none" 
+          shapeRendering="auto"
+        >
+          <defs>
+            <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+          </defs>
+          <g className="parallax-waves">
+            <use href="#gentle-wave" x="48" y="0" fill="rgba(6, 182, 212, 0.2)" className="wave-layer-1" />
+            <use href="#gentle-wave" x="48" y="3" fill="rgba(2, 132, 199, 0.3)" className="wave-layer-2" />
+            <use href="#gentle-wave" x="48" y="5" fill="rgba(13, 34, 53, 0.65)" className="wave-layer-3" />
+            <use href="#gentle-wave" x="48" y="7" fill="#040c14" className="wave-layer-4" />
+          </g>
+        </svg>
       </div>
     </section>
   );
