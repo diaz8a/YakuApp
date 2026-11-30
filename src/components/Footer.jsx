@@ -1,4 +1,4 @@
-import { Droplets, Heart, ExternalLink, Shield } from 'lucide-react';
+import { Droplets, Heart, ExternalLink, Shield, Sparkles } from 'lucide-react';
 
 function GithubIcon({ size = 18 }) {
   return (
@@ -69,9 +69,25 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Dedicated Creators Banner */}
+        <div className="footer-creators-banner">
+          <div className="creators-badge-pill">
+            <Sparkles size={14} className="sparkle-icon" />
+            <span>Creadores del Proyecto</span>
+          </div>
+          <div className="creators-group">
+            <span className="creator-highlight">Cameron</span>
+            <span className="creator-ampersand">&</span>
+            <span className="creator-highlight">Pria</span>
+          </div>
+          <p className="creators-sub">
+            Desarrollado con dedicación para la conservación y defensa del Río Nanay • Loreto, Perú
+          </p>
+        </div>
+
         <div className="footer-bottom-bar">
           <p className="copyright-text">
-            © 2026 YakuApp | Desarrollado con dedicación para la conservación de la Amazonía peruana.
+            © 2026 YakuApp | Creado por <strong>Cameron y Pria</strong>. Todos los derechos reservados.
           </p>
           <div className="footer-badge-clean">
             <Shield size={14} />
