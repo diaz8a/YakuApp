@@ -1,38 +1,84 @@
-/* YakuApp - Salvemos el Río Nanay - Design System */
+/* Observatorio Hídrico Inteligente - Design Tokens & Dual Theme System */
+
 :root {
-  --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  
-  /* River & Amazon Theme Colors */
-  --bg-darker: #040c14;
-  --bg-main: #071521;
-  --bg-card: #0d2235;
-  --bg-card-hover: #132e47;
-  --bg-card-glass: rgba(13, 34, 53, 0.75);
-  
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Institutional Blue & Water Accents */
+  --color-primary: #0284c7;
+  --color-primary-hover: #0369a1;
+  --color-teal: #06b6d4;
+  --color-emerald: #10b981;
+  --color-indigo: #6366f1;
+  --color-amber: #f59e0b;
+  --color-danger: #ef4444;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.4s ease;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+}
+
+/* Light Theme Variables (Default or data-theme="light") */
+[data-theme="light"] {
+  --bg-app: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f8fafc;
+  --bg-subtle: #e2e8f0;
+  --bg-hover: #f1f5f9;
+
+  --border-color: #cbd5e1;
+  --border-subtle: #e2e8f0;
+  --border-focus: #0284c7;
+
+  --text-main: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+  --shadow-glow: 0 0 15px rgba(2, 132, 199, 0.2);
+
+  --badge-bg: #e0f2fe;
+  --badge-text: #0369a1;
+
+  --map-overlay-bg: rgba(255, 255, 255, 0.92);
+}
+
+/* Dark Theme Variables (Default institutional GIS dark mode) */
+:root, [data-theme="dark"] {
+  --bg-app: #06101c;
+  --bg-surface: #0b1a2d;
+  --bg-surface-elevated: #11263e;
+  --bg-subtle: #193554;
+  --bg-hover: #162f4c;
+
+  --border-color: #1e3d62;
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(6, 182, 212, 0.3);
-  
-  --text-primary: #f8fafc;
+  --border-focus: #38bdf8;
+
+  --text-main: #f8fafc;
   --text-secondary: #94a3b8;
   --text-muted: #64748b;
-  
-  --teal-primary: #06b6d4;
-  --teal-glow: rgba(6, 182, 212, 0.25);
-  --green-primary: #10b981;
-  --green-glow: rgba(16, 185, 129, 0.25);
-  
-  --critical-red: #ef4444;
-  --critical-glow: rgba(239, 68, 68, 0.3);
-  --high-orange: #f97316;
-  --warning-yellow: #eab308;
-  
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-full: 9999px;
-  
-  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
-  --shadow-glow: 0 0 25px var(--teal-glow);
+  --text-inverse: #0f172a;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 0 20px rgba(6, 182, 212, 0.3);
+
+  --badge-bg: rgba(6, 182, 212, 0.15);
+  --badge-text: #38bdf8;
+
+  --map-overlay-bg: rgba(11, 26, 45, 0.92);
 }
 
 * {
@@ -43,22 +89,16 @@
 
 html {
   scroll-behavior: smooth;
-  font-family: var(--font-main);
-  background-color: var(--bg-darker);
-  color: var(--text-primary);
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  transition: background-color var(--transition-normal), color var(--transition-normal);
 }
 
 body {
   min-height: 100vh;
-  background: radial-gradient(circle at 50% 0%, #0d2b45 0%, #071521 50%, #040c14 100%);
-  background-attachment: fixed;
-  line-height: 1.6;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
 }
 
 button {
@@ -70,83 +110,56 @@ button {
 
 /* Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #040c14;
+  background: var(--bg-app);
 }
 ::-webkit-scrollbar-thumb {
-  background: #193853;
-  border-radius: 4px;
+  background: var(--border-color);
+  border-radius: var(--radius-full);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #06b6d4;
+  background: var(--color-primary);
 }
 
-/* Animations */
-@keyframes pulseGlow {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-  70% { transform: scale(1.05); box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-}
-
-@keyframes waveFloat {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
-
-/* Custom Leaflet Map Styling */
+/* Leaflet container adjustments */
 .leaflet-container {
-  font-family: var(--font-main) !important;
-  background: #091a29 !important;
-  border-radius: var(--radius-lg);
+  font-family: var(--font-sans) !important;
+  background: var(--bg-surface) !important;
+  border-radius: var(--radius-md);
   outline: none;
-  z-index: 1;
+  z-index: 10;
 }
 
 .leaflet-popup-content-wrapper {
-  background: #0d2235 !important;
-  color: #f8fafc !important;
-  border: 1px solid rgba(6, 182, 212, 0.4) !important;
-  border-radius: 14px !important;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6) !important;
-  backdrop-filter: blur(10px);
+  background: var(--bg-surface) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+  backdrop-filter: blur(12px);
 }
 
 .leaflet-popup-tip {
-  background: #0d2235 !important;
+  background: var(--bg-surface) !important;
 }
 
-.leaflet-popup-content {
-  margin: 14px 16px !important;
-  line-height: 1.5 !important;
-}
-
-/* Map Markers */
-.custom-map-pin {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  color: white;
-  font-weight: 700;
-  box-shadow: 0 0 15px rgba(0,0,0,0.5);
-  transition: transform 0.2s ease;
-}
-
-.custom-map-pin.critical {
-  background: #ef4444;
-  border: 2px solid #ffffff;
-  animation: pulseGlow 2s infinite;
-}
-
-.custom-map-pin.high {
-  background: #f97316;
-  border: 2px solid #ffffff;
-}
-
-.custom-map-pin.warning {
-  background: #eab308;
-  border: 2px solid #ffffff;
+/* Print Styles for PDF / Executive Reports */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body, html {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .app-container {
+    display: block !important;
+  }
+  .report-printable {
+    display: block !important;
+    page-break-after: always;
+  }
 }
