@@ -10,6 +10,9 @@ export default function AdvancedAnalyticsModule() {
   const [selectedYear, setSelectedYear] = useState('2026');
   const [selectedVariable, setSelectedVariable] = useState('caudales');
   const [downloadSuccess, setDownloadSuccess] = useState(false);
+  const [showFullMatrix, setShowFullMatrix] = useState(false);
+
+  const visibleMatrixPoints = showFullMatrix ? GIS_MAP_POINTS : GIS_MAP_POINTS.slice(0, 6);
 
   // Generate and download genuine CSV file
   const handleExportCSV = () => {
@@ -158,8 +161,8 @@ export default function AdvancedAnalyticsModule() {
               </tr>
             </thead>
             <tbody>
-              {GIS_MAP_POINTS.map((pt, i) => (
-                <tr key={i}>
+              {visibleMatrixPoints.map((pt, i) => (
+                <tr key={pt.id || i}>
                   <td><strong>{pt.name}</strong></td>
                   <td>{pt.layer}</td>
                   <td>{pt.cuenca}</td>
@@ -172,6 +175,20 @@ export default function AdvancedAnalyticsModule() {
               ))}
             </tbody>
           </table>
+
+          {GIS_MAP_POINTS.length > 6 && (
+            <div className="section-expand-footer no-print">
+              <button
+                type="button"
+                className="btn-expand-section"
+                onClick={() => setShowFullMatrix(prev => !prev)}
+              >
+                {showFullMatrix
+                  ? 'Contraer tabla (mostrar 6 filas)'
+                  : `Ver matriz completa (${GIS_MAP_POINTS.length} puntos)`}
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="report-doc-footer">

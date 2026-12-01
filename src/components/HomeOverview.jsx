@@ -7,6 +7,7 @@ import { HIGHLIGHT_CAROUSEL, NATIONAL_KPIS, INSTITUTIONAL_INFO } from '../data/o
 
 export default function HomeOverview({ onNavigate }) {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [showAllKpis, setShowAllKpis] = useState(false);
 
   // Auto advance carousel
   useEffect(() => {
@@ -17,6 +18,7 @@ export default function HomeOverview({ onNavigate }) {
   }, []);
 
   const slide = HIGHLIGHT_CAROUSEL[currentSlide];
+  const visibleKpis = showAllKpis ? NATIONAL_KPIS : NATIONAL_KPIS.slice(0, 4);
 
   return (
     <div className="home-overview-container">
@@ -88,16 +90,25 @@ export default function HomeOverview({ onNavigate }) {
         <div className="section-title-bar">
           <div>
             <h3 className="section-heading">Indicadores Clave de los Recursos Hídricos Nacionales</h3>
-            <p className="section-subheading">Inventario y estado de la infraestructura natural e hidráulica del territorio peruano</p>
+            <p className="section-subheading">Resumen prioritario de infraestructura natural e hidráulica del territorio peruano</p>
           </div>
-          <button className="btn-link-action" onClick={() => onNavigate('dashboard')}>
-            <span>Ver los 13 indicadores completos</span>
-            <ArrowRight size={16} />
-          </button>
+          <div className="section-actions-inline">
+            <button
+              type="button"
+              className="btn-expand-section"
+              onClick={() => setShowAllKpis((prev) => !prev)}
+            >
+              {showAllKpis ? 'Mostrar resumen (4)' : `Ver los ${NATIONAL_KPIS.length} indicadores`}
+            </button>
+            <button className="btn-link-action" onClick={() => onNavigate('dashboard')}>
+              <span>Panel completo</span>
+              <ArrowRight size={16} />
+            </button>
+          </div>
         </div>
 
         <div className="kpis-grid-container">
-          {NATIONAL_KPIS.map((kpi) => (
+          {visibleKpis.map((kpi) => (
             <div key={kpi.id} className="kpi-metric-card">
               <div className="kpi-top-row">
                 <span className="kpi-label">{kpi.label}</span>

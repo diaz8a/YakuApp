@@ -134,7 +134,7 @@ export const GIS_LAYERS = [
   { id: 'infraestructura', name: 'Infraestructura Hidráulica (Bocatomas/Canales)', icon: 'Cog', count: 54, active: false, color: '#a855f7' },
   { id: 'pozos', name: 'Pozos y Aguas Subterráneas', icon: 'CircleDot', count: 80, active: false, color: '#ec4899' },
   { id: 'fajas', name: 'Fajas Marginales Delimitadas', icon: 'Ruler', count: 38, active: false, color: '#14b8a6' },
-  { id: 'puntos_criticos', name: 'Puntos Críticos de Inundación / Huaicos', icon: 'AlertTriangle', count: 46, active: true, color: '#ef4444' },
+  { id: 'puntos_criticos', name: 'Alertas Hídricas y Puntos Críticos', icon: 'AlertTriangle', count: 18, active: true, color: '#ef4444' },
   { id: 'calidad', name: 'Puntos de Monitoreo Calidad de Agua (ECA)', icon: 'TestTube2', count: 52, active: true, color: '#eab308' }
 ];
 
@@ -269,7 +269,7 @@ export const GIS_MAP_POINTS = [
     }
   },
 
-  // PUNTOS CRÍTICOS DE INUNDACIÓN / HUAICOS
+  // PUNTOS CRÍTICOS Y ALERTAS HÍDRICAS NACIONALES
   {
     id: 'critico-chica-lurigancho',
     layer: 'puntos_criticos',
@@ -282,6 +282,20 @@ export const GIS_MAP_POINTS = [
       poblacionExpuesta: '45,000 hab.',
       obras: 'Barreras dinámicas y mallas disipadoras instaladas',
       alerta: 'Nivel Amarillo'
+    }
+  },
+  {
+    id: 'critico-santa-eulalia',
+    layer: 'puntos_criticos',
+    name: 'Confluencia Santa Eulalia - Chosica',
+    coordinates: [-11.9150, -76.6780],
+    region: 'Lima',
+    cuenca: 'Rímac',
+    details: {
+      peligro: 'Activación de quebradas y flujo de detritos',
+      poblacionExpuesta: '32,500 hab.',
+      obras: 'Descolmatación y monitoreo radar SENAMHI',
+      alerta: 'Nivel Naranja'
     }
   },
   {
@@ -299,6 +313,20 @@ export const GIS_MAP_POINTS = [
     }
   },
   {
+    id: 'critico-tambo-grande',
+    layer: 'puntos_criticos',
+    name: 'Sector Tambogrande - Quebrada San Francisco',
+    coordinates: [-4.9320, -80.3450],
+    region: 'Piura',
+    cuenca: 'Piura',
+    details: {
+      peligro: 'Crecida súbita por lluvias convectivas',
+      poblacionExpuesta: '28,000 hab.',
+      obras: 'Sistema de alerta temprana comunitario',
+      alerta: 'Nivel Amarillo'
+    }
+  },
+  {
     id: 'critico-alto-nanay',
     layer: 'puntos_criticos',
     name: 'Sector Pucaurco - Alto Nanay',
@@ -310,6 +338,188 @@ export const GIS_MAP_POINTS = [
       poblacionExpuesta: 'Comunidades ribereñas e Iquitos metropolitano',
       obras: 'Interdicciones navales constantes',
       alerta: 'Nivel Rojo'
+    }
+  },
+  {
+    id: 'critico-santa-clara-nanay',
+    layer: 'puntos_criticos',
+    name: 'Santa Clara de Nanay (Pluma de Turbidez)',
+    coordinates: [-3.7840, -73.3460],
+    region: 'Loreto',
+    cuenca: 'Nanay',
+    details: {
+      peligro: 'Alta turbidez (>140 NTU) y riesgo a captación de agua potable',
+      poblacionExpuesta: '480,000 hab. (Iquitos)',
+      obras: 'Vigilancia satelital y muestreo diario ECA',
+      alerta: 'Nivel Rojo'
+    }
+  },
+  {
+    id: 'critico-mazan-amazonas',
+    layer: 'puntos_criticos',
+    name: 'Eje Mazán - Bajo Amazonas',
+    coordinates: [-3.4950, -73.0920],
+    region: 'Loreto',
+    cuenca: 'Amazonas',
+    details: {
+      peligro: 'Creciente estacional e inundación de riberas',
+      poblacionExpuesta: '19,400 hab.',
+      obras: 'Refugios temporales y alerta hidrológica diaria',
+      alerta: 'Nivel Naranja'
+    }
+  },
+  {
+    id: 'critico-pucallpa-ucayali',
+    layer: 'puntos_criticos',
+    name: 'Erosión Fluvial Puerto Callao - Río Ucayali',
+    coordinates: [-8.3790, -74.5540],
+    region: 'Ucayali',
+    cuenca: 'Ucayali',
+    details: {
+      peligro: 'Socavación acelerada de margen izquierda y meandros',
+      poblacionExpuesta: '54,000 hab.',
+      obras: 'Estudio de defensa ribereña y reubicación preventiva',
+      alerta: 'Nivel Naranja'
+    }
+  },
+  {
+    id: 'critico-madre-de-dios',
+    layer: 'puntos_criticos',
+    name: 'Corredor La Pampa - Río Malinowski',
+    coordinates: [-12.9350, -70.0680],
+    region: 'Madre de Dios',
+    cuenca: 'Madre de Dios',
+    details: {
+      peligro: 'Contaminación severa por mercurio y relaves aluviales',
+      poblacionExpuesta: 'Comunidades nativas y ecosistema amazónico',
+      obras: 'Monitoreo geoespacial satelital de deforestación hídrica',
+      alerta: 'Nivel Rojo'
+    }
+  },
+  {
+    id: 'critico-tumbes-pampas',
+    layer: 'puntos_criticos',
+    name: 'Pampas de Hospital - Río Tumbes',
+    coordinates: [-3.6940, -80.4380],
+    region: 'Tumbes',
+    cuenca: 'Tumbes',
+    details: {
+      peligro: 'Desborde de cauce y pérdida de hectáreas agrícolas',
+      poblacionExpuesta: '36,000 hab.',
+      obras: 'Limpieza de cauce y enrocado de puntos vulnerables',
+      alerta: 'Nivel Rojo'
+    }
+  },
+  {
+    id: 'critico-la-leche',
+    layer: 'puntos_criticos',
+    name: 'Íllimo y Pacora - Río La Leche',
+    coordinates: [-6.4720, -79.8550],
+    region: 'Lambayeque',
+    cuenca: 'La Leche',
+    details: {
+      peligro: 'Inundación por ruptura de bordos en zona baja',
+      poblacionExpuesta: '24,800 hab.',
+      obras: 'Diques de contención y drenaje pluvial',
+      alerta: 'Nivel Naranja'
+    }
+  },
+  {
+    id: 'critico-huaylas-palcacocha',
+    layer: 'puntos_criticos',
+    name: 'Laguna Palcacocha - Quebrada Cojup',
+    coordinates: [-9.3960, -77.3810],
+    region: 'Áncash',
+    cuenca: 'Santa',
+    details: {
+      peligro: 'Riesgo de aluvión glaciar (GLOF) sobre Huaraz',
+      poblacionExpuesta: '75,000 hab.',
+      obras: 'Sifones de descarga y sistema de alerta temprana INAIGEM',
+      alerta: 'Nivel Rojo'
+    }
+  },
+  {
+    id: 'critico-moche-trujillo',
+    layer: 'puntos_criticos',
+    name: 'Quebrada San Idelfonso - Trujillo',
+    coordinates: [-8.0620, -78.9950],
+    region: 'La Libertad',
+    cuenca: 'Moche',
+    details: {
+      peligro: 'Activación de quebrada con impacto urbano directo',
+      poblacionExpuesta: '110,000 hab.',
+      obras: 'Diques transversales y canal de derivación',
+      alerta: 'Nivel Naranja'
+    }
+  },
+  {
+    id: 'critico-mantaro-huancayo',
+    layer: 'puntos_criticos',
+    name: 'Tramo Pilcomayo - Río Mantaro',
+    coordinates: [-12.0490, -75.2440],
+    region: 'Junín',
+    cuenca: 'Mantaro',
+    details: {
+      peligro: 'Erosión de faja marginal y descarga de sedimentos',
+      poblacionExpuesta: '31,000 hab.',
+      obras: 'Hitos de delimitación y gaviones protectores',
+      alerta: 'Nivel Amarillo'
+    }
+  },
+  {
+    id: 'critico-vilcanota-urubamba',
+    layer: 'puntos_criticos',
+    name: 'Calca - Río Vilcanota (Valle Sagrado)',
+    coordinates: [-13.3210, -71.9560],
+    region: 'Cusco',
+    cuenca: 'Urubamba',
+    details: {
+      peligro: 'Crecida estacional y afectación de infraestructura vial',
+      poblacionExpuesta: '27,500 hab.',
+      obras: 'Enrocado marginal y estación hidrométrica Pisac',
+      alerta: 'Nivel Naranja'
+    }
+  },
+  {
+    id: 'critico-chili-torrenteras',
+    layer: 'puntos_criticos',
+    name: 'Torrentera Los Incas - Río Chili',
+    coordinates: [-16.4050, -71.5310],
+    region: 'Arequipa',
+    cuenca: 'Quilca-Chili',
+    details: {
+      peligro: 'Ingreso de huaicos urbanos en temporada de lluvias',
+      poblacionExpuesta: '85,000 hab.',
+      obras: 'Limpieza de cauces y compuertas de regulación',
+      alerta: 'Nivel Amarillo'
+    }
+  },
+  {
+    id: 'critico-ramis-azangaro',
+    layer: 'puntos_criticos',
+    name: 'Cuenca Río Ramis - Crucero / Azángaro',
+    coordinates: [-14.7820, -70.1120],
+    region: 'Puno',
+    cuenca: 'Titicaca',
+    details: {
+      peligro: 'Metales pesados y déficit hídrico estacional en altiplano',
+      poblacionExpuesta: '42,000 hab.',
+      obras: 'Mesas técnicas de remediación y reserva hídrica',
+      alerta: 'Nivel Rojo'
+    }
+  },
+  {
+    id: 'critico-huallaga-picota',
+    layer: 'puntos_criticos',
+    name: 'Picota - Río Huallaga Central',
+    coordinates: [-6.9190, -76.3320],
+    region: 'San Martín',
+    cuenca: 'Huallaga',
+    details: {
+      peligro: 'Desborde fluvial en zona urbana y agrícola ribereña',
+      poblacionExpuesta: '18,500 hab.',
+      obras: 'Defensa ribereña y alerta telemétrica Charape',
+      alerta: 'Nivel Amarillo'
     }
   },
 
@@ -414,6 +624,7 @@ export const WATER_BALANCE = {
 export const REAL_TIME_ALERTS = [
   {
     id: 'alt-1',
+    pointId: 'critico-alto-nanay',
     cuenca: 'Cuenca del Río Nanay (Loreto)',
     severity: 'red',
     type: 'Contaminación por Minería Ilegal',
@@ -422,6 +633,7 @@ export const REAL_TIME_ALERTS = [
   },
   {
     id: 'alt-2',
+    pointId: 'embalse-poechos',
     cuenca: 'Cuenca del Río Chira (Piura)',
     severity: 'orange',
     type: 'Alerta de Llenado de Embalse',
@@ -430,6 +642,7 @@ export const REAL_TIME_ALERTS = [
   },
   {
     id: 'alt-3',
+    pointId: 'critico-chica-lurigancho',
     cuenca: 'Cuenca del Río Rímac (Lima)',
     severity: 'yellow',
     type: 'Activación de Quebradas',
@@ -438,6 +651,34 @@ export const REAL_TIME_ALERTS = [
   },
   {
     id: 'alt-4',
+    pointId: 'critico-huaylas-palcacocha',
+    cuenca: 'Laguna Palcacocha (Áncash)',
+    severity: 'red',
+    type: 'Vigilancia Glaciar Crítica',
+    date: '30 Nov 2026, 10:20',
+    message: 'Alerta Roja: Incremento de cota en laguna glaciar por deshielo acelerado. Operación continua de sifones y alerta temprana hacia Huaraz.'
+  },
+  {
+    id: 'alt-5',
+    pointId: 'critico-tumbes-pampas',
+    cuenca: 'Cuenca del Río Tumbes (Tumbes)',
+    severity: 'orange',
+    type: 'Crecida Súbita de Caudal',
+    date: '30 Nov 2026, 09:45',
+    message: 'Alerta Naranja: Caudal supera umbral de vigilancia en estación El Tigre tras lluvias en cabecera binacional.'
+  },
+  {
+    id: 'alt-6',
+    pointId: 'critico-ramis-azangaro',
+    cuenca: 'Cuenca del Río Ramis (Puno)',
+    severity: 'red',
+    type: 'Alerta de Calidad y Metales',
+    date: '30 Nov 2026, 09:15',
+    message: 'Alerta Roja: Valores de arsénico y sólidos suspendidos por encima del ECA-Agua en tramo medio de Azángaro.'
+  },
+  {
+    id: 'alt-7',
+    pointId: 'embalse-aguada-blanca',
     cuenca: 'Cuenca del Río Chili (Arequipa)',
     severity: 'green',
     type: 'Operación Hidráulica Normal',

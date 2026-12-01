@@ -152,12 +152,17 @@ export const DASHBOARD_13_METRICS = [
 
 export default function DashboardModule() {
   const [selectedCategory, setSelectedCategory] = useState('Todos');
+  const [showAllMetrics, setShowAllMetrics] = useState(false);
 
   const categories = ['Todos', 'Infraestructura', 'Aguas Subterráneas', 'Criosfera y Fuentes', 'Monitoreo Fluvial', 'Gobernanza', 'Calidad y Saneamiento'];
 
   const filteredMetrics = selectedCategory === 'Todos'
     ? DASHBOARD_13_METRICS
     : DASHBOARD_13_METRICS.filter(m => m.category === selectedCategory);
+
+  const visibleMetrics = selectedCategory === 'Todos' && !showAllMetrics
+    ? filteredMetrics.slice(0, 6)
+    : filteredMetrics;
 
   return (
     <div className="dashboard-module-container">
@@ -186,9 +191,9 @@ export default function DashboardModule() {
         </div>
       </div>
 
-      {/* 13 Metrics Dynamic Grid */}
+      {/* Metrics Dynamic Grid (Chunked for low cognitive load) */}
       <div className="dashboard-cards-grid">
-        {filteredMetrics.map(metric => {
+        {visibleMetrics.map(metric => {
           const isCritical = metric.status === 'critical';
           const isWarning = metric.status === 'warning';
 
@@ -231,6 +236,20 @@ export default function DashboardModule() {
           );
         })}
       </div>
+
+      {selectedCategory === 'Todos' && filteredMetrics.length > 6 && (
+        <div className="section-expand-footer">
+          <button
+            type="button"
+            className="btn-expand-section"
+            onClick={() => setShowAllMetrics(prev => !prev)}
+          >
+            {showAllMetrics
+              ? 'Mostrar resumen (6 indicadores principales)'
+              : `Ver los ${filteredMetrics.length} indicadores completos (+${filteredMetrics.length - 6})`}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
