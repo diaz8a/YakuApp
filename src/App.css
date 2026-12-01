@@ -334,7 +334,8 @@
   align-items: center;
   gap: 24px;
   white-space: nowrap;
-  animation: tickerMarquee 65s linear infinite;
+  will-change: transform;
+  animation: tickerMarquee 180s linear infinite;
 }
 
 .header-alert-ticker:hover .ticker-marquee-track {

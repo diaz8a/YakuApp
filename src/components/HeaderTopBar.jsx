@@ -1,9 +1,12 @@
+import { useState, useEffect, useRef } from 'react';
 import { 
   Droplets, Sun, Moon, Bell, Download, 
   Menu, X 
 } from 'lucide-react';
 import { INSTITUTIONAL_INFO, REAL_TIME_ALERTS } from '../data/observatorioData';
 import { OBSERVATORY_MODULES } from './SidebarNav';
+
+const TICKER_SPEED_PX_PER_SEC = 70;
 
 export default function HeaderTopBar({ 
   currentTheme, 
@@ -19,6 +22,30 @@ export default function HeaderTopBar({
 }) {
   const activeAlerts = alerts?.length ? alerts : REAL_TIME_ALERTS;
   const marqueeAlerts = [...activeAlerts, ...activeAlerts];
+  const trackRef = useRef(null);
+  const [marqueeDurationSec, setMarqueeDurationSec] = useState(() =>
+    Math.max(90, activeAlerts.length * 14)
+  );
+
+  // Keep marquee linear velocity consistent regardless of how many live alerts load
+  useEffect(() => {
+    const updateDuration = () => {
+      const trackEl = trackRef.current;
+      if (!trackEl) return;
+      const halfWidth = trackEl.scrollWidth / 2;
+      if (halfWidth > 0) {
+        setMarqueeDurationSec(Math.max(45, Math.round(halfWidth / TICKER_SPEED_PX_PER_SEC)));
+      }
+    };
+
+    updateDuration();
+
+    if (typeof ResizeObserver !== 'undefined' && trackRef.current) {
+      const observer = new ResizeObserver(updateDuration);
+      observer.observe(trackRef.current);
+      return () => observer.disconnect();
+    }
+  }, [activeAlerts]);
 
   const handleNavClick = (moduleId) => {
     if (onSelectModule) onSelectModule(moduleId);
@@ -46,7 +73,11 @@ export default function HeaderTopBar({
               </span>
             </span>
             <div className="ticker-marquee-viewport">
-              <div className="ticker-marquee-track">
+              <div
+                ref={trackRef}
+                className="ticker-marquee-track"
+                style={{ animationDuration: `${marqueeDurationSec}s` }}
+              >
                 {marqueeAlerts.map((item, idx) => (
                   <button
                     key={`${item.id}-${idx}`}
