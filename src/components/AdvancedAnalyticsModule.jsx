@@ -195,14 +195,22 @@ export default function AdvancedAnalyticsModule() {
           <p>
             Generado automáticamente por el <strong>Observatorio Hídrico Inteligente (OHI-PERÚ)</strong>. Este documento contiene información técnica consolidada con fines de planificación y fiscalización ambiental.
           </p>
-          <div className="signatures-row">
-            <div className="signature-line">
-              <span>Dirección de Monitoreo Hídrico</span>
-              <strong>Autoridad Nacional del Agua</strong>
+          <div className="report-girls-greeting-row">
+            <div className="report-girl-card">
+              <img
+                src="/chica_saludando_1.jpg"
+                alt="Chica saludando junto al río amazónico"
+                className="report-girl-img"
+                loading="lazy"
+              />
             </div>
-            <div className="signature-line">
-              <span>Equipo de Desarrollo Tecnológico</span>
-              <strong>Code Queens (Cameron & Pria)</strong>
+            <div className="report-girl-card">
+              <img
+                src="/chica_saludando_2.jpg"
+                alt="Chica saludando cordialmente junto al río amazónico"
+                className="report-girl-img"
+                loading="lazy"
+              />
             </div>
           </div>
         </div>
